@@ -129,6 +129,7 @@ h1 .hand{font-family:"Inter",sans-serif;font-style:normal;font-weight:700;color:
 .presta-link .arr{transition:.16s}
 .presta-card:hover .presta-link .arr{margin-left:3px}
 .all-svc{margin-top:30px}
+.home-services-notes{margin-top:26px}
 
 /* TARIFS — fiche signature */
 .tarifs{padding:96px 0;background:var(--ink)}
@@ -158,6 +159,8 @@ h1 .hand{font-family:"Inter",sans-serif;font-style:normal;font-weight:700;color:
 .zone-grid .sub{color:var(--gray);margin-top:18px;font-size:1.06rem;max-width:32ch;line-height:1.6}
 .zone-grid .out{margin-top:26px;font-size:.94rem;color:var(--gray)}
 .zone-grid .out a{color:var(--prune);font-weight:600;border-bottom:1px solid var(--border)}
+.coverage-contact{margin-top:24px}
+.coverage-contact p{margin-bottom:10px;font-weight:700}
 .zone-grid .zone-callout{border:2px solid var(--prune);border-radius:var(--r);background:#fff;padding:16px 18px;color:var(--ink)}
 .zone-grid .zone-callout strong{display:block;color:var(--prune);font-family:var(--display);font-weight:800;margin-bottom:4px}
 /* Carte du secteur (styles déplacés depuis le <style> du SVG, scopés .zone-svg) */
