@@ -1,6 +1,8 @@
 const MAX_BODY_BYTES = 16 * 1024;
 const DEFAULT_TO_EMAIL = 'contact@acdj-informatique.com';
-const DEFAULT_FROM_EMAIL = 'ACDJ Informatique <devis@adwaves.pro>';
+const DEFAULT_FROM_EMAIL = 'ACDJ Informatique <devis@notifications.adwaves.pro>';
+// Une ancienne valeur de RESEND_FROM_EMAIL peut encore viser le domaine non vérifié.
+const LEGACY_FROM_RE = /(?:^|<)\s*devis@adwaves\.pro\s*>?$/i;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FRENCH_PHONE_RE = /^(?:0[1-9]\d{8}|(?:\+?33|0033)[1-9]\d{8})$/;
 
@@ -140,7 +142,10 @@ function isValidPhone(value) {
 
 function buildEmailPayload(submission) {
   const toEmail = process.env.CONTACT_TO_EMAIL || DEFAULT_TO_EMAIL;
-  const fromEmail = process.env.RESEND_FROM_EMAIL || DEFAULT_FROM_EMAIL;
+  const configuredFrom = process.env.RESEND_FROM_EMAIL?.trim();
+  const fromEmail = !configuredFrom || LEGACY_FROM_RE.test(configuredFrom)
+    ? DEFAULT_FROM_EMAIL
+    : configuredFrom;
   const service =
     submission.service && submission.service !== 'Choisir un service'
       ? submission.service
