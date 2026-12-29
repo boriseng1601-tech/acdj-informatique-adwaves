@@ -186,7 +186,7 @@ Sauf mention contraire, les chemins ci-dessous sont des chemins exacts relatifs 
 
 - Fichier : `api/devis.js`.
 - Destination finale : API Resend (`https://api.resend.com/emails`), envoi vers `process.env.CONTACT_TO_EMAIL` ou défaut `contact@acdj-informatique.com`.
-- Expéditeur : `process.env.RESEND_FROM_EMAIL` ou défaut `ACDJ Informatique <devis@adwaves.pro>`.
+- L’expéditeur par défaut est `ACDJ Informatique <devis@notifications.adwaves.pro>`. Il s’applique aussi si `RESEND_FROM_EMAIL` contient encore l’ancienne adresse `devis@adwaves.pro`.
 - Variable obligatoire : `RESEND_API_KEY`; si absente, erreur serveur.
 - Validation serveur : `nom` obligatoire; `tel` obligatoire avec au moins 8 chiffres; email valide si présent; `message` minimum 10 caractères; corps limité à 16 KB; honeypot `website` renvoie un succès silencieux.
 - Message succès JSON : `Votre demande a bien été envoyée. Je vous réponds dès que possible.`
