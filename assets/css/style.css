@@ -51,6 +51,8 @@ header .brand img{height:44px;width:auto;display:block}
 .ham svg{display:block;width:26px;height:26px}
 /* Menu mobile */
 .mobile-nav{position:fixed;top:72px;left:0;right:0;background:#fff5f7;border-bottom:1px solid #f4a3b8;padding:20px 24px 28px;display:flex;flex-direction:column;gap:0;z-index:998;transform:translateY(-110%);transition:transform .22s ease}
+.mobile-nav{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain}
+.mobile-nav>*{flex-shrink:0}
 .mobile-nav.open{transform:translateY(0)}
 .mobile-nav .mnav-link{font-size:1.1rem;font-weight:600;color:var(--ink);padding:16px 0;border-bottom:var(--line);display:block}
 .mobile-nav .mnav-link:hover{color:var(--prune)}
@@ -129,7 +131,8 @@ h1 .hand{font-family:"Inter",sans-serif;font-style:normal;font-weight:700;color:
 .presta-link .arr{transition:.16s}
 .presta-card:hover .presta-link .arr{margin-left:3px}
 .all-svc{margin-top:30px}
-.home-services-notes{margin-top:26px}
+.home-services-notes{margin-top:26px;display:grid;gap:8px}
+.home-services-notes a{color:var(--prune);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 /* TARIFS — fiche signature */
 .tarifs{padding:96px 0;background:var(--ink)}
@@ -883,7 +886,7 @@ html,body{max-width:100%;overflow-x:clip}
 .mobile-services-trigger{font-size:1.1rem}
 .mobile-services-panel{display:grid;max-height:0;overflow:hidden;padding-left:14px;border-left:2px solid rgba(196,41,77,.18);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:max-height .3s cubic-bezier(.22,1,.36,1),opacity .2s ease,transform .3s cubic-bezier(.22,1,.36,1),visibility 0s linear .3s}
 .mobile-services-menu[data-open="true"]>.mobile-services-panel{max-height:320px;opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition-delay:0s}
-.mobile-services-panel .mnav-link{font-size:.92rem}
+.mobile-services-panel .mnav-link{font-size:.92rem;padding-block:11px}
 @media(max-width:900px){
   .nav .links,.nav>.btn-ghost{display:none}
   .ham{display:block}
