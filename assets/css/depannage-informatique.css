@@ -1,0 +1,214 @@
+/* Cette feuille est réservée à la page Dépannage informatique. */
+.pc-layout {
+  --copy: #383e48;
+  --section-gap: clamp(80px, 7vw, 96px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(315px, 30vw, 368px);
+  column-gap: clamp(44px, 5vw, 80px);
+  row-gap: var(--section-gap);
+  padding-block: 42px var(--section-gap);
+}
+.pc-intro, .pc-sections { min-width: 0 }
+.pc-intro h1 {
+  margin: 16px 0 24px;
+  font-size: clamp(2.5rem, 4.12vw, 3.36rem);
+  letter-spacing: -.042em;
+  line-height: 1.07;
+  text-wrap: balance;
+}
+.pc-intro p { font-size: clamp(1.1rem, 1.5vw, 1.22rem); color: var(--copy); max-width: 56ch }
+.pc-jump {
+  display: inline-flex; gap: 10px; align-items: center;
+  margin-top: 20px; font-size: 1rem; font-weight: 700; color: var(--prune);
+}
+.pc-jump span { font-size: 1.22rem }
+.pc-prices { grid-column: 2; grid-row: 1 / span 2; min-width: 0 }
+.pc-prices .info-card { position: sticky; top: 96px; background: white }
+.pc-prices .ic-head { letter-spacing: -.015em }
+.pc-prices .ic-row { color: var(--copy); font-size: 1rem; line-height: 1.4; padding-block: 16px }
+.pc-prices dt { font-weight: 550 }
+.pc-prices small { display: block; font-size: .88rem; font-weight: 400; margin-top: 4px }
+.pc-prices dd { white-space: nowrap; font-size: 1.06rem }
+.pc-prices p { color: var(--copy); padding: 16px 22px 0; font-size: .94rem; line-height: 1.5 }
+.pc-prices .ic-cta .btn { padding-block: 13px }
+.pc-sections { display: grid; gap: var(--section-gap); grid-template-columns: minmax(0,1fr) }
+.pc-sections h2 {
+  margin-bottom: 32px; font-size: clamp(1.6rem, 2.45vw, 2rem);
+  letter-spacing: -.032em; line-height: 1.18; text-wrap: balance;
+}
+.pc-sections h3 { font-size: 1.14rem; font-weight: 720; line-height: 1.35; letter-spacing: -.015em }
+.pc-sections p { color: var(--copy); font-size: 1.06rem; line-height: 1.6 }
+.pc-sections p a { color: var(--prune); font-weight: 600; text-decoration: underline; text-underline-offset: 3px }
+.pc-services > a {
+  display: grid; grid-template-columns: 108px minmax(0,1fr) 24px;
+  grid-template-areas: "image title arrow" "image text text";
+  column-gap: 22px; row-gap: 8px; align-items: center;
+}
+.pc-services a + a { margin-top: 24px; padding-top: 24px; border-top: var(--line) }
+.pc-services h3 { grid-area: title; color: var(--prune); font-size: 1.24rem; text-wrap: balance }
+.pc-services p { grid-area: text }
+.pc-services a::after, .pc-related a::after {
+  content: "→"; font-size: 1.35rem; line-height: 1;
+  color: var(--prune); font-weight: 600; transition: transform .2s ease;
+}
+.pc-services a::after { grid-area: arrow; justify-self: end }
+.pc-services a:is(:hover, :focus-visible) h3 { color: var(--prune-hover); text-decoration: underline; text-underline-offset: 4px }
+.pc-services a:is(:hover, :focus-visible)::after, .pc-related a:is(:hover, :focus-visible)::after { transform: translateX(3px) }
+.pc-art {
+  grid-area: image; display: block; width: 100%; color: var(--prune);
+  stroke: var(--ink); stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; fill: none;
+}
+.pc-refresh { transform-box: fill-box; transform-origin: center }
+.pc-check { stroke-dasharray: 1 }
+@media (prefers-reduced-motion: no-preference) {
+  .pc-services a:is(:hover, :focus-visible) .pc-refresh { animation: pc-turn .7s ease }
+  .pc-services a:is(:hover, :focus-visible) .pc-file { animation: pc-copy .65s ease }
+  .pc-services a:is(:hover, :focus-visible) .pc-check { animation: pc-tick .42s ease }
+}
+@keyframes pc-turn { to { transform: rotate(360deg) } }
+@keyframes pc-copy { 48% { transform: translateY(11px) } }
+@keyframes pc-tick { from { stroke-dashoffset: 1 } }
+
+/* Chaque onglet reste visible, y compris lorsque la rangée se dédouble. */
+.pc-tabs:not([hidden]) {
+  display: grid; grid-template-columns: repeat(5, minmax(0,1fr));
+  position: relative; border-bottom: 1px solid #d5d7dc;
+}
+.pc-tabs button {
+  min-height: 50px; border: 0; background: none; padding: 8px 2px 14px;
+  font: 650 1.04rem/1.35 var(--display); color: var(--copy); cursor: pointer;
+}
+.pc-tabs button:hover, .pc-tabs button[aria-selected="true"] { color: var(--prune) }
+.pc-tabs::after {
+  content: ""; pointer-events: none; position: absolute; top: -3px; left: 0;
+  height: 3px; width: var(--tab-width); border-radius: 2px; background: var(--prune);
+  transform: translate(var(--tab-x),var(--tab-y));
+}
+.pc-tabs.ready::after { transition: transform .22s ease, width .22s ease }
+.pc-answers > div { padding-top: 24px }
+.pc-answers h3 { margin-bottom: 10px }
+.pc-answers [role="tabpanel"]:not([hidden]) { animation: pc-fade .2s ease-out }
+@keyframes pc-fade { from { opacity: .35 } }
+
+.pc-steps { list-style: none; counter-reset: step }
+.pc-steps li { position: relative; counter-increment: step; padding-left: 60px }
+.pc-steps li:not(:last-child) { padding-bottom: 28px }
+.pc-steps li::before {
+  content: counter(step); display: grid; place-items: center;
+  position: absolute; left: 0; top: 0; width: 40px; height: 40px;
+  border-radius: 50%; color: var(--prune); background: var(--icon-bg);
+  font-weight: 800; font-size: 1.1rem;
+}
+.pc-steps li:not(:last-child)::after {
+  content: ""; width: 2px; position: absolute; top: 46px; bottom: 6px; left: 19px;
+  background: #f0ccd5;
+}
+.pc-steps p { margin-top: 6px }
+.pc-faq { display: grid; gap: 16px }
+.pc-faq details { border: var(--line); border-radius: var(--r); overflow: hidden; transition: border-color .2s }
+.pc-faq details:is(:hover,[open],:focus-within) { border-color: var(--prune) }
+.pc-faq summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 19px 22px; font-size: 1.06rem; font-weight: 650; line-height: 1.45;
+  list-style: none; cursor: pointer;
+}
+.pc-faq summary::-webkit-details-marker { display: none }
+.pc-faq summary::after {
+  content: ""; width: 18px; height: 18px; flex: none;
+  background: linear-gradient(var(--prune) 0 0) center/100% 2px no-repeat,
+              linear-gradient(var(--prune) 0 0) center/2px 100% no-repeat;
+  transition: background-size .22s ease;
+}
+.pc-faq [open]:not(.closing) summary::after { background-size: 100% 2px,2px 0 }
+.pc-faq details > div { padding-inline: 22px; overflow: hidden }
+.pc-faq p:last-child { padding-bottom: 20px }
+.pc-faq p + p { margin-top: 12px }
+.pc-related { border-top: var(--line) }
+.pc-related a {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  color: var(--prune); font-size: 1.06rem; font-weight: 650;
+  padding: 16px 4px 16px 0; border-bottom: var(--line);
+}
+
+a, .pc-services h3, .pc-tabs button, .pc-faq summary { transition: color .18s ease }
+.pc-sections p a:hover, .pc-jump:hover, .pc-related a:hover, .pc-faq summary:hover,
+.tel-top:hover { color: var(--prune-hover) }
+.pc-jump:hover, .pc-related a:hover { text-decoration: underline; text-underline-offset: 4px }
+.pc-layout :focus-visible { outline: 3px solid var(--prune); outline-offset: 3px }
+.pc-layout summary:focus-visible { outline-offset: -4px }
+#pannes:focus { outline: none }
+footer a[href^="mailto:"] { white-space: nowrap }
+.site-services-trigger { padding-right: 3px }
+@media (width > 1100px) {
+  .ft-grid-categorized { grid-template-columns: 220px minmax(0,1fr) 135px max-content; gap: 28px }
+}
+@media (900px < width <= 1100px) {
+  .ft-grid-categorized { grid-template-columns: minmax(0,1fr) 135px max-content; gap: 24px }
+}
+
+/* Laisser la place à la bulle de contact sous la carte sur les portables. */
+@media (width > 920px) and (max-height:840px) {
+  .pc-prices .ic-head { padding: 12px 18px }
+  .pc-prices .ic-row { padding: 11px 18px }
+  .pc-prices p { padding: 12px 18px 0; font-size: .88rem }
+  .pc-prices .ic-cta { padding: 14px 18px }
+  .pc-prices .ic-cta .btn { padding-block: 9px }
+  .chat-btn { width: 48px; height: 48px; bottom: 14px; right: 14px }
+}
+@media (width > 920px) and (max-height:680px) {
+  .pc-prices .info-card { position: static }
+  .pc-prices .ic-cta { padding-right: 60px }
+}
+@media (max-width:920px) {
+  .pc-layout { grid-template-columns: minmax(0,1fr); row-gap: 32px; padding-top: 28px }
+  .pc-prices { grid-column: auto; grid-row: auto }
+  .pc-prices .info-card { position: static }
+  .pc-prices .ic-head { padding: 14px 18px }
+  .pc-prices .ic-row { padding: 12px 18px }
+  .pc-prices p { padding: 14px 18px }
+  .pc-sections { margin-top: calc(var(--section-gap) - 32px) }
+  .pc-intro h1 { font-size: clamp(2rem, 5.3vw, 2.85rem) }
+
+  /* Garder le texte et les deux actions accessibles quand la bulle apparaît. */
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)) }
+  html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)) }
+  .pc-prices .ic-cta { padding-bottom: calc(10px + env(safe-area-inset-bottom)) }
+  .pc-prices .ic-cta .btn { padding: 8px 4px; min-height: 48px; transition-property: background-color, border-color, color }
+  body:has(.chat-btn.visible) .pc-prices .ic-cta { padding-right: 70px }
+  .chat-btn { bottom: calc(10px + env(safe-area-inset-bottom)); right: 12px; width: 48px; height: 48px }
+  .chat-btn::before, .chat-btn .chat-badge { display: none }
+}
+@media (max-width:680px) {
+  .pc-layout { --section-gap: 60px }
+  .pc-intro h1 { margin-bottom: 18px; font-size: clamp(1.86rem,8vw,2.4rem); line-height: 1.13 }
+  .pc-intro p { font-size: 1.06rem }
+  .pc-intro .eyebrow { font-size: .73rem; letter-spacing: .075em; gap: 8px }
+  .pc-intro .eyebrow::before { width: 22px }
+  .pc-sections h2 { margin-bottom: 24px }
+  .pc-services > a { grid-template-columns: 74px minmax(0,1fr) 18px; column-gap: 12px; grid-template-areas: "image title arrow" "text text text" }
+  .pc-services h3 { font-size: 1.14rem }
+  .pc-services a + a { padding-top: 16px; margin-top: 16px }
+  .pc-tabs:not([hidden]) { grid-template-columns: repeat(6,minmax(0,1fr)); row-gap: 6px }
+  .pc-tabs button { grid-column: span 2; font-size: 1rem; padding: 8px 2px }
+  .pc-tabs button:nth-last-child(-n+2) { grid-column: span 3 }
+  .pc-steps li { padding-left: 46px }
+  .pc-steps li::before { width: 34px; height: 34px; font-size: 1rem }
+  .pc-steps li:not(:last-child)::after { left: 16px; top: 40px }
+  .pc-steps h3 { font-size: 1.08rem }
+  .pc-faq summary { padding: 16px; gap: 12px; font-size: 1rem }
+  .pc-faq details > div { padding-inline: 16px }
+  .pc-faq p:last-child { padding-bottom: 16px }
+  .pc-sections p, .pc-related a { font-size: 1rem }
+}
+@media (max-width:370px) {
+  .pc-layout { padding-inline: 20px }
+  .pc-services > a { grid-template-columns: 60px minmax(0,1fr) 18px }
+  .pc-prices .ic-row { padding-inline: 14px; font-size: .94rem }
+  .pc-prices dd { font-size: 1rem }
+  footer .wrap { padding-inline: 20px }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { transition: none !important; animation: none !important }
+  .pc-services a:is(:hover, :focus-visible)::after, .pc-related a:is(:hover, :focus-visible)::after { transform:none }
+}
